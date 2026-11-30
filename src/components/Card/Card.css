@@ -12,6 +12,12 @@
     justify-content: space-between;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
     overflow: hidden;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.credit-card.frozen {
+    filter: grayscale(1) brightness(0.8);
+    opacity: 0.65;
 }
 
 .credit-card.metal {

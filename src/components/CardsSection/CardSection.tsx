@@ -1,8 +1,15 @@
 import './CardSection.css';
-import { CirclePlus, ShieldLock, RectangleEllipsis, SlidersHorizontal, Shield } from 'lucide-react';
+import { CirclePlus, ShieldLock, Lock,  RectangleEllipsis, SlidersHorizontal, Shield } from 'lucide-react';
 import Card from '../Card/Card.tsx';
+import {useState} from "react";
 
 export default function CardSection() {
+    const [frozen, setFrozen] = useState<boolean>(false);
+
+    const handleFrozen = () => {
+        setFrozen(!frozen);
+    }
+
     return (
         <section className="card-section">
             <div className="header-card-section">
@@ -26,6 +33,7 @@ export default function CardSection() {
                     ownerName="JULIAN DEL MORAL"
                     expiry="09/28"
                     network="visa"
+                    isFrozen={frozen}
                 />
             </div>
 
@@ -38,9 +46,9 @@ export default function CardSection() {
                     <div className="monthly-limit-fill"></div>
                 </div>
                 <div className="btn-limit-actions">
-                    <button type="button" className="btn-limit-action">
-                        <ShieldLock size={15} />
-                        <span>Congelar tarjeta</span>
+                    <button type="button" className="btn-limit-action" onClick={handleFrozen}>
+                        {frozen === false ?  <ShieldLock size={15} /> : <Lock size={15} />}
+                        {frozen === false ? <span>Congelar</span> : <span>Descongelar</span>}
                     </button>
                     <button type="button" className="btn-limit-action">
                         <RectangleEllipsis size={15} />

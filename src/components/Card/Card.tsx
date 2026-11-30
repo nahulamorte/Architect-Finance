@@ -11,6 +11,7 @@ interface CardProps {
     ownerName: string;
     expiry: string;
     network: 'visa' | 'mastercard';
+    isFrozen?: boolean;
 }
 
 export default function Card({
@@ -22,10 +23,11 @@ export default function Card({
     labelBottomRight = 'EXP',
     ownerName,
     expiry,
-    network
+    network,
+    isFrozen,
 }: CardProps) {
     return (
-        <div className={`credit-card ${variant}`}>
+        <div className={`credit-card ${variant} ${isFrozen ? 'frozen' : ''}`}>
             <div className="card-header">
                 <span className="card-brand-name">Architect <strong>Finance</strong></span>
 

@@ -1,6 +1,8 @@
 import './AccountCard.css'
-import {Copy} from 'lucide-react'
-interface AccountCardProps{
+import {Copy, CopyCheck} from 'lucide-react'
+import {useState} from "react";
+
+interface AccountCardProps {
     accountName: string,
     currency: string,
     identifier: string,
@@ -20,7 +22,17 @@ export default function AccountCard({
                                         balance,
                                         balanceNote,
                                         noteVariant
-}: AccountCardProps){
+                                    }: AccountCardProps) {
+    const [copied, setCopied] = useState<boolean>(false);
+
+    const handleCopied = () => {
+        navigator.clipboard.writeText(identifier);
+        setCopied(true);
+        setTimeout(() => {
+            setCopied(false);
+        }, 400);
+    };
+
     return (
         <div className="account-card">
             <div className="card-info">
@@ -32,9 +44,11 @@ export default function AccountCard({
                 <div className="account-card-identifier">
                     <span className="identifier-label">{identifierLabel}: </span>
                     <span className="identifier">{identifier}</span>
-                    <button className="btn-copy-icon" aria-label="Copiar identificador">
-                        <Copy size={13} />
-                        <span>Copiar</span>
+                    <button className="btn-copy-icon" aria-label="Copiar identificador" onClick={handleCopied}>
+                        {copied ? <CopyCheck size={13} color="var(--color-success)"/> : <Copy size={13}/>}
+                        <span style={{color: copied ? 'var(--color-success)' : undefined}}>
+                              {copied ? '¡Copiado!' : 'Copiar'}
+                         </span>
                     </button>
                 </div>
             </div>

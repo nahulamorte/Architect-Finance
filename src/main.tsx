@@ -1,13 +1,16 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BankingProvider } from './context/BankingContext.tsx'
+import { AuthProvider } from "./context/AuthContext.tsx";
 import './index.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-      <BankingProvider>
-        <App />
-      </BankingProvider>
+      <AuthProvider>
+          <BankingProvider>
+              <App />
+          </BankingProvider>
+      </AuthProvider>
   </StrictMode>,
 )

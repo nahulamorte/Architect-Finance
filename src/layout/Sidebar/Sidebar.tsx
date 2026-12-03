@@ -1,7 +1,8 @@
 import './Sidebar.css'
+import {NavLink} from "react-router-dom";
 
-export default function Sidebar(){
-    return(
+export default function Sidebar() {
+    return (
         <aside className="sidebar">
             <div className="subtitle-sidebar">
                 <h3>
@@ -13,11 +14,38 @@ export default function Sidebar(){
             </div>
             <nav>
                 <ul className="sidebar-list">
-                    <li className="sidebar-item">Accounts</li>
-                    <li className="sidebar-item">Transfers</li>
-                    <li className="sidebar-item">Cards</li>
-                    <li className="sidebar-item">Payments</li>
-                    <li className="sidebar-item">Investiments</li>
+                    <li>
+                        <NavLink to="/" end className="sidebar-item">
+                            Home
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink to="/accounts" className="sidebar-item">
+                            Accounts
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink to="/transfers" className="sidebar-item">
+                            Transfer
+                        </NavLink>
+
+                    </li>
+                    <li>
+                        <NavLink to="/cards" className="sidebar-item">
+                            Cards
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink to="/payments" className="sidebar-item">
+                            Payments
+                        </NavLink>
+                    </li>
+                    <li >
+                        <NavLink to="/investiments" className="sidebar-item">
+                            Investiments
+                        </NavLink>
+                    </li>
+
                 </ul>
             </nav>
         </aside>

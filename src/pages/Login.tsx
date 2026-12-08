@@ -59,10 +59,10 @@ export default function Login() {
         <section className="auth-card-container">
             <div className="auth-card-header">
                 <img src={logo} alt="logo" className="auth-card-logo" />
-                <span className="auth-status">
-                    <span className="auth-status-dot" aria-hidden="true" />
-                    Acceso Seguro
-                </span>
+                {/*<span className="auth-status">*/}
+                {/*    <span className="auth-status-dot" aria-hidden="true" />*/}
+                {/*    Acceso Seguro*/}
+                {/*</span>*/}
             </div>
             <div className="auth-card-presentation">
                 <h1 className="auth-card-title">Bienvenido a tu homebanking</h1>

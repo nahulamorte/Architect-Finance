@@ -1,6 +1,7 @@
 import MainLayout from './layout/MainLayout/MainLayout.tsx'
 import AuthLayout from "./layout/AuthLayout/AuthLayout.tsx";
 import Login from "./pages/Login.tsx";
+import Register from "./pages/Register.tsx";
 import ProtectedRoute from "./routes/ProtectedRoute.tsx";
 import PublicRoute from "./routes/PublicRoute.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
@@ -19,6 +20,7 @@ export default function App() {
                 <Route element={<PublicRoute/>}>
                     <Route element={<AuthLayout/>}>
                         <Route path="/login" element={<Login />} />
+                        <Route path="/register" element={<Register />}/>
                     </Route>
                 </Route>
                 <Route element={<ProtectedRoute/>}>

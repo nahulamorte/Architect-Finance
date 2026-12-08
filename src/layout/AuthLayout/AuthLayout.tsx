@@ -12,7 +12,6 @@ export default function AuthLayout(){
             <footer className="auth-page-footer">
                 <Lock size={15} />
                 <p>Conexion cifrada de extremo a extremo</p>
-                <p>Architect Finance</p>
             </footer>
         </div>
     )

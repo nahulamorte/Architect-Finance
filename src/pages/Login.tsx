@@ -1,7 +1,7 @@
 import {Eye, Lock, User, Square, SquareCheck, ArrowRight, EyeClosed} from "lucide-react";
 import {type FormEvent, useState} from "react";
 import {useAuth} from "../context/AuthContext.tsx"
-import {/*Link,*/ useNavigate} from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import logo from '../assets/logo.svg';
 
 
@@ -19,6 +19,12 @@ export default function Login() {
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
 
+        if (email.trim() === '' && password.trim() === '') {
+            setError('Faltan ingresar credenciales');
+            return;
+        }
+
+
         if (email.trim() === '') {
             setError('Falta ingresar el email');
             return;
@@ -28,6 +34,8 @@ export default function Login() {
             setError('Falta ingresar la contraseña');
             return;
         }
+
+
 
         const result = login(email, password);
 
@@ -50,8 +58,11 @@ export default function Login() {
     return (
         <section className="auth-card-container">
             <div className="auth-card-header">
-                <img src={logo} alt="logo"/>
-                <span className="auth-status">Acceso Seguro</span>
+                <img src={logo} alt="logo" className="auth-card-logo" />
+                <span className="auth-status">
+                    <span className="auth-status-dot" aria-hidden="true" />
+                    Acceso Seguro
+                </span>
             </div>
             <div className="auth-card-presentation">
                 <h1 className="auth-card-title">Bienvenido a tu homebanking</h1>
@@ -86,6 +97,7 @@ export default function Login() {
                                     setPassword(e.target.value);
                                     if (error) {setError('')}
                                 }}
+                                placeholder="***********"
                             />
                             <button type="button" onClick={() => setShowPassword(!showPassword)} className="auth-toggle-password">
                                 {showPassword ? <Eye size={20}/> : <EyeClosed size={20}/>}
@@ -101,18 +113,24 @@ export default function Login() {
                     <div className="auth-card-actions">
                         <div className="auth-check-action">
                             <button type="button" className="check-btn" onClick={() => setCheck(!check)}>
-                                {check ? <SquareCheck size={15}/> : <Square size={15}/>}
+                                {check ? <SquareCheck size={12}/> : <Square size={12}/>}
                             </button>
                             <p>Recordar mi usuario</p>
                         </div>
                         <p className="forgot-password">¿Olvidaste tu contraseña?</p>
                     </div>
                     <button type="submit" className="auth-submit-btn">
-                        <p>Ingresar</p>
+                        <span>Ingresar</span>
                         <ArrowRight size={15}/>
                     </button>
 
                 </form>
+                <div className="auth-card-footer">
+                    <p className="auth-switch">
+                        ¿No tenés cuenta?
+                        <Link to="/register">Registrate</Link>
+                    </p>
+                </div>
             </div>
 
         </section>

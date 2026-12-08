@@ -1,4 +1,8 @@
-import  MainLayout  from './layout/MainLayout/MainLayout.tsx'
+import MainLayout from './layout/MainLayout/MainLayout.tsx'
+import AuthLayout from "./layout/AuthLayout/AuthLayout.tsx";
+import Login from "./pages/Login.tsx";
+import ProtectedRoute from "./routes/ProtectedRoute.tsx";
+import PublicRoute from "./routes/PublicRoute.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
 import Dashboard from "./pages/Dashboard.tsx";
 import Account from "./pages/Account.tsx";
@@ -12,15 +16,22 @@ export default function App() {
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/" element={<MainLayout/>}>
-                    <Route index element={<Dashboard />}/>
-                    <Route path="accounts" element={<Account/>}/>
-                    <Route path="transfers" element={<Transfers/>}/>
-                    <Route path="cards" element={<Cards/>}/>
-                    <Route path="payments" element={<Payments/>}/>
-                    <Route path="investiments" element={<Investiments/>}/>
-                    <Route path="*" element={<Navigate to="/" replace />} />
+                <Route element={<PublicRoute/>}>
+                    <Route element={<AuthLayout/>}>
+                        <Route path="/login" element={<Login />} />
+                    </Route>
                 </Route>
+                <Route element={<ProtectedRoute/>}>
+                    <Route path="/" element={<MainLayout/>}>
+                        <Route index element={<Dashboard/>}/>
+                        <Route path="accounts" element={<Account/>}/>
+                        <Route path="transfers" element={<Transfers/>}/>
+                        <Route path="cards" element={<Cards/>}/>
+                        <Route path="payments" element={<Payments/>}/>
+                        <Route path="investiments" element={<Investiments/>}/>
+                    </Route>
+                </Route>
+                <Route path="*" element={<Navigate to="/" replace/>}/>
             </Routes>
         </BrowserRouter>
     );

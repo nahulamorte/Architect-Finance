@@ -1,9 +1,11 @@
 import './TopHeader.css'
 import logo from '../../assets/logo.svg';
-import { Search, Sun, User, Moon } from 'lucide-react'
+import { Search, Sun, User, Moon, LogOut } from 'lucide-react'
 import {useEffect, useState} from "react";
+import { useAuth } from "../../context/AuthContext.tsx";
 
 export default function TopHeader(){
+    const { logout } = useAuth();
     const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
         const savedMode = localStorage.getItem('isDarkMode');
         return savedMode !== null ? savedMode === 'true' : false;
@@ -48,6 +50,9 @@ export default function TopHeader(){
                 </button>
                 <button type="button" className="btn-action" aria-label="Perfil de usuario">
                     <User size={20}/>
+                </button>
+                <button type="button" className="btn-action" aria-label="Cerrar sesión" onClick={logout}>
+                    <LogOut size={20}/>
                 </button>
             </div>
         </header>

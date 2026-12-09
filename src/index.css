@@ -98,7 +98,7 @@
      9. Espaciado
      ========================================================================== */
   --spacing-xs: 4px;               /* Espaciado extra pequeño (p-1 / gap-1) */
-  --spacing-sm: 8px;               /* Espaciado pequeño (p-2 / gap-2) */
+  /--spacing-sm: 8px;               /* Espaciado pequeño (p-2 / gap-2) */
   --spacing-md: 16px;              /* Espaciado regular (p-4 / gap-4) */
   --spacing-lg: 24px;              /* Espaciado amplio (p-6 / gap-6) */
 }

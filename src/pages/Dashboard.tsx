@@ -7,15 +7,18 @@ import TransferModal from "../components/TransferModal/TransferModal.tsx";
 import DepositModal from "../components/DepositModal/DepositModal.tsx";
 import {useBanking} from '../context/BankingContext.tsx';
 import {useState} from "react";
+import {useAuth} from "../context/AuthContext";
 
 export default function Dashboard() {
     const [isTransferOpen, setIsTransferOpen] = useState<boolean>(false);
     const [isDepositOpen, setIsDepositOpen] = useState<boolean>(false);
     const {balance, transactions, handleTransfer, handleDeposit} = useBanking();
+    const { user } = useAuth();
+
     return (
         <>
             <BalanceCard
-                username={"Antigravity"}
+                username={user?.name || 'Usuario'}
                 amount={balance}
                 onTransferClick={() => setIsTransferOpen(true)}
                 onDepositClick={() => setIsDepositOpen(true)}

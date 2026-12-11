@@ -6,8 +6,10 @@ import type {Transaction} from "../types/Transaction.ts";
 export interface BankingContextType{
     balance: number
     transactions: Transaction[]
+    alias: string
     handleTransfer: (transferAmount:  number, recipient: string) => void
     handleDeposit: (amount: number) => void
+    updateAlias: (newAlias: string) => void
 }
 
 const BankingContext = createContext<BankingContextType | undefined>(undefined)
@@ -31,6 +33,10 @@ export function BankingProvider({ children }: { children: ReactNode }) {
         }
         return [];
     });
+    const [alias, setAlias] = useState<string>('');
+    useEffect(() => {
+        localStorage.setItem('alias', alias.toString());
+    }, [alias]);
 
     useEffect(() => {
         localStorage.setItem('balance', balance.toString());
@@ -77,11 +83,17 @@ export function BankingProvider({ children }: { children: ReactNode }) {
         setTransactions((prev) => [newTransaction, ...prev]);
     }
 
+    const updateAlias = (newAlias: string) =>{
+        setAlias(newAlias);
+    }
+
     const contextValue: BankingContextType = {
         balance,
         transactions,
+        alias,
         handleTransfer,
         handleDeposit,
+        updateAlias
     };
 
     return (

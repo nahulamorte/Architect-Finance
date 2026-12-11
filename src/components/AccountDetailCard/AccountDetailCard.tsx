@@ -10,7 +10,7 @@ export interface AccountDetailCardProps {
     code: 'CVU' | 'IBAN';
     alias: string
     numberCode: string;
-
+    onViewMovements: () => void
 }
 
 export default function AccountDetailCard({
@@ -18,10 +18,12 @@ export default function AccountDetailCard({
                                               description = 'Fondos operativos',
                                               amount = 5000,
                                               currency = 'ARS',
-                                              code = 'CBU',
+                                              code = 'CVU',
                                               alias = 'user_internacional',
                                               numberCode = '123151323553',
+                                              onViewMovements
                                           }: AccountDetailCardProps) {
+
     return (
         <section className="account-detail-card">
             <div className="account-detail-card-header">
@@ -57,7 +59,9 @@ export default function AccountDetailCard({
             </div>
 
             <div className="account-detail-card-action">
-                <button className="account-detail-action-button">
+                <button
+                    onClick={onViewMovements}
+                    className="account-detail-action-button">
                     <List size={15}/>
                     <span>Ver movimientos</span>
                 </button>

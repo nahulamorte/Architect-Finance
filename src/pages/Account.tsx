@@ -2,7 +2,7 @@ import './Account.css'
 import {CreditCardPlus,  SendHorizonal} from 'lucide-react'
 
 import {useBanking} from '../context/BankingContext.tsx';
-import {useState} from "react";
+import {useRef, useState} from "react";
 
 import ActionButton from "../components/ActionButton/ActionButton.tsx";
 import TransferModal from "../components/TransferModal/TransferModal.tsx";
@@ -30,8 +30,11 @@ export default function Account() {
     const {balance, transactions, handleTransfer, handleDeposit} = useBanking();
     const [isTransferOpen, setIsTransferOpen] = useState<boolean>(false);
     const [isDepositOpen, setIsDepositOpen] = useState<boolean>(false);
+    const movementsRef = useRef<HTMLDivElement>(null);
 
-
+    const scrollToMovements = () => {
+        movementsRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
     return (
         <>
             <header className="accounts-header">
@@ -50,11 +53,11 @@ export default function Account() {
             </header>
             <div className="account-content">
                 <div className="accounts-cards-grid">
-                    <AccountDetailCard/>
-                    <AccountDetailCard/>
+                    <AccountDetailCard onViewMovements={scrollToMovements}/>
+                    <AccountDetailCard onViewMovements={scrollToMovements}/>
 
                 </div>
-                <ActivitySection transactions={transactions}/>
+                <ActivitySection transactions={transactions} ref={movementsRef}/>
             </div>
             <TransferModal
                 isOpen={isTransferOpen}

@@ -6,6 +6,8 @@ import {useState} from "react";
 
 export interface ActivitySectionProp{
     transactions: Transaction[];
+    ref?: React.Ref<HTMLElement>;
+
 }
 
 const getIconForType = (type: string) => {
@@ -25,6 +27,7 @@ const getIconForType = (type: string) => {
 
 export default function ActivitySection({
     transactions = [],
+    ref
 }:ActivitySectionProp) {
     const [selectedCategory, setSelectedCategory] = useState<string>('todos');
 
@@ -35,7 +38,7 @@ export default function ActivitySection({
         : safeTransactions.filter((tx) => tx.type === selectedCategory);
 
     return (
-        <section className="activity-section">
+        <section className="activity-section" ref={ref}>
             <div className="header-activity-section">
                 <div className="header-info">
                     <h2 className="header-title">Actividad bancaria reciente</h2>

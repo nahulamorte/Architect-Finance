@@ -1,20 +1,21 @@
 import './AccountDetailCard.css'
-import {Copy, List} from "lucide-react";
+import {Copy, CopyCheck, List} from "lucide-react";
 import {formatCurrency} from "../../utils/formatters.ts";
+import {useState} from "react";
 
 export interface AccountDetailCardProps {
     title: string;
     description: string;
     amount: number;
     currency: string;
-    code: 'CVU' | 'IBAN';
+    code: 'CVU' | 'IBAN' | 'CBU';
     alias: string
     numberCode: string;
     onViewMovements: () => void
 }
 
 export default function AccountDetailCard({
-                                              title = 'CUENTA INTERNACIONAL',
+                                              title,
                                               description = 'Fondos operativos',
                                               amount = 5000,
                                               currency = 'ARS',
@@ -23,6 +24,15 @@ export default function AccountDetailCard({
                                               numberCode = '123151323553',
                                               onViewMovements
                                           }: AccountDetailCardProps) {
+    const [copiedField, setCopiedField] = useState<'code' | 'alias' | null>(null);
+
+    const handleCopied = (value: string, field: 'code' | 'alias') => {
+        navigator.clipboard.writeText(value);
+        setCopiedField(field);
+        setTimeout(() => {
+            setCopiedField(null);
+        }, 400);
+    };
 
     return (
         <section className="account-detail-card">
@@ -49,17 +59,32 @@ export default function AccountDetailCard({
                         {code}
                     </span>
                     <span className="code">{numberCode}</span>
-                    <Copy size={15}/>
+                    <button
+                        type="button"
+                        className="btn-copy-icon"
+                        aria-label={`Copiar ${code}`}
+                        onClick={() => handleCopied(numberCode, 'code')}
+                    >
+                        {copiedField === 'code' ? <CopyCheck size={13} color="var(--color-success)"/> : <Copy size={13}/>}
+                    </button>
                 </div>
                 <div className="user-info-container">
                     <span className="code-type"> Alias </span>
                     <span className="code">{alias}</span>
-                    <Copy size={15}/>
+                    <button
+                        type="button"
+                        className="btn-copy-icon"
+                        aria-label="Copiar alias"
+                        onClick={() => handleCopied(alias, 'alias')}
+                    >
+                        {copiedField === 'alias' ? <CopyCheck size={13} color="var(--color-success)"/> : <Copy size={13}/>}
+                    </button>
                 </div>
             </div>
 
             <div className="account-detail-card-action">
                 <button
+                    type="button"
                     onClick={onViewMovements}
                     className="account-detail-action-button">
                     <List size={15}/>

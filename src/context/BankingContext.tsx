@@ -2,11 +2,15 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import {useEffect, useState, createContext, useContext, } from "react";
 import type {ReactNode} from "react";
 import type {Transaction} from "../types/Transaction.ts";
+import { aliasGenerator, codeGenerator } from '../utils/generator.ts';
+import {useAuth} from "./AuthContext.tsx"
 
 export interface BankingContextType{
     balance: number
     transactions: Transaction[]
     alias: string
+    cbu: string
+    iban: string
     handleTransfer: (transferAmount:  number, recipient: string) => void
     handleDeposit: (amount: number) => void
     updateAlias: (newAlias: string) => void
@@ -15,7 +19,7 @@ export interface BankingContextType{
 const BankingContext = createContext<BankingContextType | undefined>(undefined)
 
 export function BankingProvider({ children }: { children: ReactNode }) {
-
+    const { user } = useAuth();
     const [balance, setBalance] = useState<number>(() => {
         const balanceSaved = localStorage.getItem('balance');
         const num = Number(balanceSaved);
@@ -33,7 +37,31 @@ export function BankingProvider({ children }: { children: ReactNode }) {
         }
         return [];
     });
-    const [alias, setAlias] = useState<string>('');
+
+
+    const [cbu] = useState<string>(() => {
+        const cbuSaved = localStorage.getItem('cbu');
+        return cbuSaved ? cbuSaved : codeGenerator();
+    });
+
+    useEffect(() => {
+        localStorage.setItem('cbu', cbu.toString());
+    }, [cbu]);
+
+    const [iban] = useState<string>(() => {
+        const ibanSaved = localStorage.getItem('iban');
+        return ibanSaved ? ibanSaved : codeGenerator();
+    });
+    useEffect(() => {
+        localStorage.setItem('iban', iban.toString());
+    }, [iban]);
+
+
+    const [alias, setAlias] = useState<string>(() => {
+        const aliasSaved = localStorage.getItem('alias');
+        if (aliasSaved) return aliasSaved;
+        return user?.name ? aliasGenerator(user.name) : 'usuario.architect';
+    });
     useEffect(() => {
         localStorage.setItem('alias', alias.toString());
     }, [alias]);
@@ -91,6 +119,8 @@ export function BankingProvider({ children }: { children: ReactNode }) {
         balance,
         transactions,
         alias,
+        cbu,
+        iban,
         handleTransfer,
         handleDeposit,
         updateAlias

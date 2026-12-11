@@ -154,7 +154,7 @@
 
 .user-info-container > svg:hover,
 .user-info-container > button:hover {
-    background-color: var(--color-greeting);
+    background-color: transparent;
     border-color: var(--brand-primary);
 }
 

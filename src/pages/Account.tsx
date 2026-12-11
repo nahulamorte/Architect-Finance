@@ -7,9 +7,23 @@ import {useState} from "react";
 import ActionButton from "../components/ActionButton/ActionButton.tsx";
 import TransferModal from "../components/TransferModal/TransferModal.tsx";
 import DepositModal from "../components/DepositModal/DepositModal.tsx";
-import AccountSection from "../components/AccountSection/AccountSection.tsx";
 import ActivitySection from "../components/ActivitySection/ActivitySection.tsx";
+import AccountDetailCard from "../components/AccountDetailCard/AccountDetailCard.tsx";
 
+
+/*US-02: Visualización de Cuentas Asociadas y Saldo Sincronizado
+
+  │ Como usuario autenticado,
+  │ quiero ver el detalle de mis cuentas activas con sus identificadores copiables y mi saldo real en ARS reflejado en la cuenta principal,
+  │ para consultar y compartir mi CVU/IBAN desde la sección de Cuentas.
+
+  Criterios de Aceptación:
+
+  [ ] Reutiliza el componente AccountSection dentro de /accounts (sin duplicar la lógica de AccountCard).
+  [ ] La acción de copiar IBAN/CVU al portapapeles funciona normalmente.
+  [ ] Sincronización real: En src/components/AccountSection/AccountSection.tsx, la tarjeta "Caja de Ahorro Rendimiento (ARS)" deja de mostrar
+  el texto fijo "$1.600.100,00" y pasa a mostrar el balance real de useBanking() formateado con formatCurrency (manteniéndose sincronizada
+  tanto en / como en /accounts).                                                                                                               */
 
 
 export default function Account() {
@@ -34,8 +48,12 @@ export default function Account() {
                 </div>
 
             </header>
-            <div>
-                <AccountSection/>
+            <div className="account-content">
+                <div className="accounts-cards-grid">
+                    <AccountDetailCard/>
+                    <AccountDetailCard/>
+
+                </div>
                 <ActivitySection transactions={transactions}/>
             </div>
             <TransferModal

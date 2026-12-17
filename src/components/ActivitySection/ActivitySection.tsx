@@ -51,7 +51,7 @@ export default function ActivitySection({
                 </ul>
             </div>
             <div className="activitys">
-                {filteredTransactions.map((tx) => (
+                {filteredTransactions.map((tx) =>(
                     <ActivityCard
                         key={tx.id}
                         iconActivity={typeof tx.iconActivity === 'function' ? tx.iconActivity : getIconForType(tx.type)}

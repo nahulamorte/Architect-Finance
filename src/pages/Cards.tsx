@@ -2,7 +2,7 @@ import './Cards.css'
 import { Plus, Banknote  } from 'lucide-react'
 import ActionButton from "../components/ActionButton/ActionButton.tsx";
 import ActiveCardsSection from "../components/ActiveCardsSection/ActiveCardsSection.tsx";
-import
+
 
 export default function Cards(){
     return(

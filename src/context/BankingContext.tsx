@@ -2,7 +2,8 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import {useEffect, useState, createContext, useContext, } from "react";
 import type {ReactNode} from "react";
 import type {Transaction} from "../types/Transaction.ts";
-import { aliasGenerator, codeGenerator } from '../utils/generator.ts';
+import type {BankCard} from "../types/BankCard.ts";
+import { aliasGenerator, codeGenerator, cvvGenerator, cardNumberGenerator } from '../utils/generator.ts';
 import {useAuth} from "./AuthContext.tsx"
 
 export interface BankingContextType{
@@ -11,10 +12,39 @@ export interface BankingContextType{
     alias: string
     cbu: string
     iban: string
+    bankCards: BankCard[]
     handleTransfer: (transferAmount:  number, recipient: string) => void
     handleDeposit: (amount: number) => void
     updateAlias: (newAlias: string) => void
+    toggleFreezeCard: (cardId: string) => void
 }
+
+const createInitialCards = (): BankCard[] => [
+    {
+        id: 'card-debit',
+        variant: 'virtual',
+        badgeText: 'FÍSICA',
+        cardType: 'DÉBITO INTERNACIONAL',
+        fullNumber: cardNumberGenerator(),
+        cvv: cvvGenerator(),
+        expiry: '09/28',
+        network: 'visa',
+        isFrozen: false,
+        limit: 5000,
+    },
+    {
+        id: 'card-platinum',
+        variant: 'metal',
+        badgeText: 'PLATINUM',
+        cardType: 'CRÉDITO PLATINUM',
+        fullNumber: cardNumberGenerator(),
+        cvv: cvvGenerator(),
+        expiry: '11/27',
+        network: 'mastercard',
+        isFrozen: false,
+        limit: 15000,
+    },
+];
 
 const BankingContext = createContext<BankingContextType | undefined>(undefined)
 
@@ -37,6 +67,25 @@ export function BankingProvider({ children }: { children: ReactNode }) {
         }
         return [];
     });
+
+    const [bankCards, setBankCards] = useState<BankCard[]>(() => {
+        const saved = localStorage.getItem('cards');
+        if (saved !== null) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    return parsed;
+                }
+            } catch (error) {
+                return createInitialCards();
+            }
+        }
+        return createInitialCards();
+    });
+
+    useEffect(() => {
+        localStorage.setItem('cards', JSON.stringify(bankCards));
+    }, [bankCards]);
 
 
     const [cbu] = useState<string>(() => {
@@ -115,15 +164,26 @@ export function BankingProvider({ children }: { children: ReactNode }) {
         setAlias(newAlias);
     }
 
+    const toggleFreezeCard = (cardId: string) => {
+        setBankCards((prev) =>
+            prev.map((card) =>
+                card.id === cardId ? { ...card, isFrozen: !card.isFrozen } : card
+            )
+        );
+    }
+
+
     const contextValue: BankingContextType = {
         balance,
         transactions,
         alias,
         cbu,
         iban,
+        bankCards,
         handleTransfer,
         handleDeposit,
-        updateAlias
+        updateAlias,
+        toggleFreezeCard,
     };
 
     return (

@@ -1,6 +1,7 @@
 import './Cards.css'
 import { Plus, Banknote  } from 'lucide-react'
 import ActionButton from "../components/ActionButton/ActionButton.tsx";
+import ActiveCardsSection from "../components/ActiveCardsSection/ActiveCardsSection.tsx";
 
 
 export default function Cards(){
@@ -12,7 +13,7 @@ export default function Cards(){
                     <p className="card-header-description">Administra tus tarjetas fisicas y virtuales, limites y consumos</p>
                 </div>
                 <div className="card-header-btns">
-                    <ActionButton icon={Plus} label={"Solicitar nueva tarjeta"}/>
+                    <ActionButton icon={Plus} label={"Solicitar nueva tarjeta"} />
                     <button className="pay-btn" type={"button"}>
                         <Banknote size={15}/>
                         <span>Pagar resumen</span>
@@ -21,7 +22,7 @@ export default function Cards(){
                 </div>
             </header>
             <div className="card-page-body">
-                <div>Tarjetas activas</div>
+                <ActiveCardsSection />
                 <div>Resumen de Crédito y Límites</div>
             </div>
         </>

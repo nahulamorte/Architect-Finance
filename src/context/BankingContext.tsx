@@ -1,23 +1,27 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import {useEffect, useState, createContext, useContext, } from "react";
+import {ArrowDownRight, ArrowUpRight, CreditCard} from "lucide-react";
+import {useEffect, useState, createContext, useContext,} from "react";
 import type {ReactNode} from "react";
 import type {Transaction} from "../types/Transaction.ts";
 import type {BankCard} from "../types/BankCard.ts";
-import { aliasGenerator, codeGenerator, cvvGenerator, cardNumberGenerator } from '../utils/generator.ts';
+import {aliasGenerator, codeGenerator, cvvGenerator, cardNumberGenerator} from '../utils/generator.ts';
 import {useAuth} from "./AuthContext.tsx"
 
-export interface BankingContextType{
+export interface BankingContextType {
     balance: number
     transactions: Transaction[]
     alias: string
     cbu: string
     iban: string
+    statementAmount: number
     bankCards: BankCard[]
-    handleTransfer: (transferAmount:  number, recipient: string) => void
+    handleTransfer: (transferAmount: number, recipient: string) => void
     handleDeposit: (amount: number) => void
     updateAlias: (newAlias: string) => void
     toggleFreezeCard: (cardId: string) => void
+    handlePayStatement: () => { success: boolean; error?: string }
+
 }
+
 
 const createInitialCards = (): BankCard[] => [
     {
@@ -48,16 +52,16 @@ const createInitialCards = (): BankCard[] => [
 
 const BankingContext = createContext<BankingContextType | undefined>(undefined)
 
-export function BankingProvider({ children }: { children: ReactNode }) {
-    const { user } = useAuth();
+export function BankingProvider({children}: { children: ReactNode }) {
+    const {user} = useAuth();
     const [balance, setBalance] = useState<number>(() => {
         const balanceSaved = localStorage.getItem('balance');
         const num = Number(balanceSaved);
         return balanceSaved !== null && !isNaN(num) ? num : 0;
     });
-    const [transactions, setTransactions] = useState<Transaction[]>(()=>{
+    const [transactions, setTransactions] = useState<Transaction[]>(() => {
         const saved = localStorage.getItem('transactions');
-        if (saved !== null){
+        if (saved !== null) {
             try {
                 const parsed = JSON.parse(saved);
                 return Array.isArray(parsed) ? parsed : [];
@@ -67,6 +71,43 @@ export function BankingProvider({ children }: { children: ReactNode }) {
         }
         return [];
     });
+
+    const [statementAmount, setStatementAmount] = useState<number>(() => {
+        const amountSaved = localStorage.getItem('statementAmount');
+        const num = Number(amountSaved);
+        return amountSaved !== null && !isNaN(num) ? num : 2550;
+    });
+    useEffect(() => {
+        localStorage.setItem('statementAmount', statementAmount.toString());
+    }, [statementAmount]);
+
+    const handlePayStatement = () => {
+        if (statementAmount <= 0) {
+            return {success: false, error: 'No hay resumen para pagar, la cuenta esta al día.'};
+        } else {
+            if (balance >= statementAmount) {
+                setBalance((prevBalance) => prevBalance - statementAmount);
+                const newTransaction: Transaction = {
+                    id: 'tx- ' + Date.now(),
+                    type: 'tarjeta',
+                    iconActivity: CreditCard,
+                    label: `Pago resumen de cuenta`,
+                    hour: new Date().toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit'}),
+                    date: 'Hoy',
+                    value: statementAmount.toLocaleString('es-AR', {minimumSignificantDigits: 2}),
+                    status: 'completado',
+                    currency: 'ARS'
+                }
+                setTransactions((prev) => [newTransaction, ...prev]);
+            } else {
+                return {
+                    success: false, error: "Fondos insuficientes para efectuar el pago."
+                };
+            }
+            setStatementAmount(0);
+            return {success: true}
+        }
+    }
 
     const [bankCards, setBankCards] = useState<BankCard[]>(() => {
         const saved = localStorage.getItem('cards');
@@ -131,10 +172,10 @@ export function BankingProvider({ children }: { children: ReactNode }) {
             type: 'transferencia',
             iconActivity: ArrowDownRight,
             label: `Transferencia enviada a ${recipient}`,
-            hour: new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }),
+            hour: new Date().toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit'}),
             date: 'Hoy',
             value: transferAmount.toLocaleString('es-AR', {minimumSignificantDigits: 2}),
-            status:  'completado',
+            status: 'completado',
             currency: 'ARS'
         }
 
@@ -150,24 +191,24 @@ export function BankingProvider({ children }: { children: ReactNode }) {
             type: 'deposito',
             iconActivity: ArrowUpRight,
             label: `Deposito a cuenta`,
-            hour: new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }),
+            hour: new Date().toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit'}),
             date: 'Hoy',
             value: amountToDeposit.toLocaleString('es-AR', {minimumSignificantDigits: 2}),
-            status:  'completado',
+            status: 'completado',
             currency: 'ARS'
         }
 
         setTransactions((prev) => [newTransaction, ...prev]);
     }
 
-    const updateAlias = (newAlias: string) =>{
+    const updateAlias = (newAlias: string) => {
         setAlias(newAlias);
     }
 
     const toggleFreezeCard = (cardId: string) => {
         setBankCards((prev) =>
             prev.map((card) =>
-                card.id === cardId ? { ...card, isFrozen: !card.isFrozen } : card
+                card.id === cardId ? {...card, isFrozen: !card.isFrozen} : card
             )
         );
     }
@@ -179,11 +220,13 @@ export function BankingProvider({ children }: { children: ReactNode }) {
         alias,
         cbu,
         iban,
+        statementAmount,
         bankCards,
         handleTransfer,
         handleDeposit,
         updateAlias,
         toggleFreezeCard,
+        handlePayStatement,
     };
 
     return (
@@ -195,6 +238,8 @@ export function BankingProvider({ children }: { children: ReactNode }) {
 
 export function useBanking() {
     const context = useContext(BankingContext);
-    if (!context) {throw new Error('UseBanking debe usarse dentro de un Banking Provider');}
+    if (!context) {
+        throw new Error('UseBanking debe usarse dentro de un Banking Provider');
+    }
     return context;
 }

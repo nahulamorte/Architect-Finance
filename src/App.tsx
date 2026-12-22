@@ -4,7 +4,7 @@ import Login from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
 import ProtectedRoute from "./routes/ProtectedRoute.tsx";
 import PublicRoute from "./routes/PublicRoute.tsx";
-import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
+import {HashRouter, Navigate, Route, Routes} from "react-router-dom";
 import Dashboard from "./pages/Dashboard.tsx";
 import Account from "./pages/Account.tsx";
 import Transfers from "./pages/Transfers.tsx";
@@ -15,7 +15,7 @@ import Investiments from "./pages/Investiments.tsx";
 
 export default function App() {
     return (
-        <BrowserRouter>
+        <HashRouter>
             <Routes>
                 <Route element={<PublicRoute/>}>
                     <Route element={<AuthLayout/>}>
@@ -35,6 +35,6 @@ export default function App() {
                 </Route>
                 <Route path="*" element={<Navigate to="/" replace/>}/>
             </Routes>
-        </BrowserRouter>
+        </HashRouter>
     );
 }

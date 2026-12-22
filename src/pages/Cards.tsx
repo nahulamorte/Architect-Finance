@@ -2,6 +2,7 @@ import './Cards.css'
 import { Plus, Banknote  } from 'lucide-react'
 import ActionButton from "../components/ActionButton/ActionButton.tsx";
 import ActiveCardsSection from "../components/ActiveCardsSection/ActiveCardsSection.tsx";
+import CardSummarySection from "../components/CardSummarySection/CardSummarySection.tsx";
 
 
 export default function Cards(){
@@ -23,7 +24,7 @@ export default function Cards(){
             </header>
             <div className="card-page-body">
                 <ActiveCardsSection />
-                <div>Resumen de Crédito y Límites</div>
+                <CardSummarySection />
             </div>
         </>
     )

@@ -5,7 +5,7 @@
     padding: var(--spacing-md);
     background-color: var(--bg-card);
     margin: var(--spacing-lg) ;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
 }
 
 .card-summary-header {
@@ -17,9 +17,10 @@
 }
 
 .card-summary-title {
-    font-size: var(--font-size-h3);
+    font-size: var(--font-size-h2);
     font-weight: var(--font-weight-extrabold);
 }
+
 
 .card-summary-btn-icon {
     color: var(--brand-primary);
@@ -39,4 +40,104 @@
     width: 72%;
     background-color: var(--brand-primary);
     border-radius: 999px;
+}
+
+.card-summary-limit-info{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: var(--bg-sidebar);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+}
+
+.card-summary-limit-titile {
+    font-family: var(--font-family-ui);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-h3);
+}
+
+.card-summary-balance{
+    font-family: var(--font-family-base);
+}
+
+.card-summary-balance-value{
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-h1);
+}
+
+.card-summary-expiry-info{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+
+.card-summary-col-right,
+.card-summary-col-left{
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md);
+    align-items: flex-start;
+}
+
+.card-summary-limit-info,
+.card-summary-expiry-info {
+    background-color: var(--bg-sidebar);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-md);
+}
+
+.card-summary-subtitle{
+    font-family: var(--font-family-ui);
+    font-weight: var(--font-weight-semibold);
+    max-width: 15ch;
+}
+
+.card-summary-col-left {
+    gap: var(--spacing-md);
+}
+
+.balance-to-pay{
+    color: var(--brand-primary);
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-bold);
+}
+
+.date-expiry{
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-extrabold);
+}
+
+.card-summary-actions{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.card-summary-action{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background-color: var(--bg-sidebar);
+    color: var(--brand-tertiary);;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-md) ;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-bold);;
+}
+
+.card-summary-action:hover{
+    background-color: var(--bg-item-hover);
+    color: var(--brand-tertiary-hover);
+    cursor: pointer;
+}
+
+.limit-flow-fill {
+    transition: width 0.35s ease;
 }

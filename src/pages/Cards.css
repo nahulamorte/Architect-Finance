@@ -46,9 +46,36 @@
     gap: var(--spacing-sm);
 }
 
-.pay-btn:hover {
+.pay-btn:hover:not(:disabled) {
     cursor: pointer;
     background-color: var(--brand-tertiary-hover);
+}
+
+.pay-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.pay-feedback {
+    margin-top: var(--spacing-sm);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family-ui);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.pay-feedback.success {
+    background-color: rgba(16, 185, 129, 0.12);
+    border: 1px solid var(--color-success);
+    color: var(--color-success);
+}
+
+.pay-feedback.error {
+    background-color: rgba(239, 68, 68, 0.12);
+    border: 1px solid var(--color-danger);
+    color: var(--color-danger);
 }
 
 .card-page-body{

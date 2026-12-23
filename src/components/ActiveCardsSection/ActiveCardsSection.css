@@ -1,0 +1,29 @@
+.active-cards-section {
+    margin: var(--spacing-lg) ;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-sm);
+
+}
+
+.active-cards-header{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-lg);
+}
+
+.active-cards-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+}
+
+.active-cards-actions{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+}

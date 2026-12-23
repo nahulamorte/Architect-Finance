@@ -11,6 +11,8 @@ interface CardProps {
     ownerName: string;
     expiry: string;
     network: 'visa' | 'mastercard';
+    isSelected?: boolean;
+    onClick?: () => void
     isFrozen?: boolean;
 }
 
@@ -24,10 +26,15 @@ export default function Card({
     ownerName,
     expiry,
     network,
+    isSelected = false,
+    onClick,
     isFrozen,
 }: CardProps) {
     return (
-        <div className={`credit-card ${variant} ${isFrozen ? 'frozen' : ''}`}>
+        <div
+            className={`credit-card ${variant} ${isFrozen ? 'frozen' : ''} ${isSelected ? 'selected' : ''}`}
+            onClick={onClick}
+        >
             <div className="card-header">
                 <span className="card-brand-name">Architect <strong>Finance</strong></span>
 

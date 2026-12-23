@@ -22,6 +22,8 @@
   --brand-primary: #0052FF;        /* Color principal de la marca / acento (Electric Blue) */
   --brand-primary-hover: #003EC7;  /* Variación del color principal en hover / estado activo */
   --brand-secondary: #00148F;      /* Para textos resaltantes en fondos de color */
+  --brand-tertiary: #003ec7 ;       /* Para botones de acciones */
+  --brand-tertiary-hover: #002FA3;       /* Para botones de acciones */
   --color-success: #10B981;        /* Ingresos, saldos positivos, estado "Liquidado" */
   --color-performance-light: #F1F1FF;
   --color-danger: #EF4444;         /* Egresos, débitos, alertas o errores */

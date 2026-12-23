@@ -12,7 +12,16 @@
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.1s ease, color 0.15s ease;
   line-height: 1.2;
+  box-sizing: border-box;
 }
+
+.action-btn.column {
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 12px;
+  width: 100%;
+}
+
 
 .action-btn:active {
   transform: scale(0.98);
@@ -53,4 +62,9 @@
 .action-btn-label {
   display: inline-block;
   text-align: left;
+}
+
+.action-btn.column .action-btn-label {
+  text-align: center;
+  font-size: var(--font-size-xs);
 }

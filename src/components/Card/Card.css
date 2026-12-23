@@ -20,6 +20,12 @@
     opacity: 0.65;
 }
 
+.credit-card.selected {
+    outline: 3px solid var(--brand-primary);
+    outline-offset: 3px;
+    cursor: pointer;
+}
+
 .credit-card.metal {
     background: var(--card-bg-platinum);
     border: 1px solid rgba(255, 255, 255, 0.12);

@@ -222,7 +222,6 @@ export function BankingProvider({children}: { children: ReactNode }) {
         );
     }
 
-
     const updateCardPin = (cardId: string, newPin: string) => {
         setBankCards((prev) =>
             prev.map((card) =>

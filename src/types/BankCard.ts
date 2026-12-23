@@ -9,4 +9,5 @@ export  interface BankCard {
     network: ('visa' | 'mastercard'),
     isFrozen: boolean,
     limit: number
+    pin?: string
 }

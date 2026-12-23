@@ -19,7 +19,8 @@ export interface BankingContextType {
     updateAlias: (newAlias: string) => void
     toggleFreezeCard: (cardId: string) => void
     handlePayStatement: () => { success: boolean; error?: string }
-
+    updateCardLimit: (cardId: string, newLimit: number) => void
+    updateCardPin: (cardId: string, newPin: string) => void
 }
 
 
@@ -213,6 +214,23 @@ export function BankingProvider({children}: { children: ReactNode }) {
         );
     }
 
+    const updateCardLimit = (cardId: string, newLimit: number) => {
+        setBankCards((prev) =>
+            prev.map((card) =>
+                card.id === cardId ? {...card, limit: newLimit} : card
+            )
+        );
+    }
+
+
+    const updateCardPin = (cardId: string, newPin: string) => {
+        setBankCards((prev) =>
+            prev.map((card) =>
+                card.id === cardId ? {...card, pin: newPin} : card
+            )
+        );
+    }
+
 
     const contextValue: BankingContextType = {
         balance,
@@ -227,6 +245,8 @@ export function BankingProvider({children}: { children: ReactNode }) {
         updateAlias,
         toggleFreezeCard,
         handlePayStatement,
+        updateCardLimit,
+        updateCardPin
     };
 
     return (

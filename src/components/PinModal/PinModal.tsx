@@ -18,8 +18,8 @@ export default function PinModal({
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) =>{
         e.preventDefault();
 
-        if (pin.length !== 4 || pin.trim() === ''){
-            setError('Por favor ingrese un PIN válido');
+        if (!/^\d{4}$/.test(pin)){
+            setError('El PIN debe tener exactamente 4 dígitos numéricos');
             return;
         } else {
             onSavePin(pin)
@@ -51,7 +51,7 @@ export default function PinModal({
                             value={pin}
                             inputMode={"numeric"}
                             onChange={(e) => {
-                                setPin(e.target.value);
+                                setPin(e.target.value.replace(/\D/g, ''));
                                 if (error) setError('');
                             }}
                             placeholder="••••"

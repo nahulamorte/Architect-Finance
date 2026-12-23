@@ -9,7 +9,8 @@ import {useState} from "react";
 
 export default function Cards(){
     const [payFeedback, setPayFeedback] = useState<{type: 'error' | 'success'; text: string } | null>(null);
-    const { statementAmount, handlePayStatement } = useBanking()
+    const { bankCards, statementAmount, handlePayStatement } = useBanking();
+    const [selectedCardId, setSelectedCardId] = useState<string>(bankCards[0]?.id || '');
 
     const onPayClick = () => {
         const result = handlePayStatement()
@@ -40,8 +41,11 @@ export default function Cards(){
                 </div>
             )}
             <div className="card-page-body">
-                <ActiveCardsSection />
-                <CardSummarySection />
+                <ActiveCardsSection
+                    selectedCardId={selectedCardId}
+                    onSelectCard={setSelectedCardId}
+                />
+                <CardSummarySection selectedCardId={selectedCardId} />
             </div>
         </>
     )

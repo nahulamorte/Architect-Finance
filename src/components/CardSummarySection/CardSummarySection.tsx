@@ -3,10 +3,14 @@ import {MoveRight, CreditCardCheck} from 'lucide-react';
 import { formatCurrency } from "../../utils/formatters.ts";
 import {useBanking} from "../../context/BankingContext.tsx";
 
-export default function CardSummarySection(){
+interface CardSummarySectionProps {
+    selectedCardId: string;
+}
+
+export default function CardSummarySection({ selectedCardId }: CardSummarySectionProps){
     const { statementAmount, bankCards } = useBanking();
-    const creditCard =  bankCards.find((c) => c.id === 'card-platinum');
-    const creditLimit = creditCard?.limit || 15000;
+    const selectedCard = bankCards.find((c) => c.id === selectedCardId) || bankCards[0];
+    const creditLimit = selectedCard?.limit || 15000;
     const availableLimit = Math.max(0, creditLimit - statementAmount);
     const percentage = creditLimit > 0 ? Math.min(100, (availableLimit / creditLimit) * 100) : 0
 
@@ -18,7 +22,9 @@ export default function CardSummarySection(){
                 <CreditCardCheck size={22} className="card-summary-btn-icon"/>
             </div>
             <div className="card-summary-limit-info">
-                <p className="card-summary-limit-titile">Límite de compra disponible</p>
+                <p className="card-summary-limit-titile">
+                    Límite disponible · {selectedCard?.cardType}
+                </p>
                 <span className="card-summary-balance">
                     <span className="card-summary-balance-value">{formatCurrency(availableLimit)} ARS</span> de {formatCurrency(creditLimit)} ARS
                 </span>

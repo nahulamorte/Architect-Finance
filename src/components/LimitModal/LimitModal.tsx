@@ -7,7 +7,7 @@ interface LimitModalProps {
     onSaveLimit: (newLimit: number) => void;
 }
 
-export default function PinModal({
+export default function LimitModal({
                                      isOpen,
                                      onClose,
                                      onSaveLimit,
@@ -51,7 +51,7 @@ export default function PinModal({
                                 setLimit(e.target.value);
                                 if (error) setError('');
                             }}
-                            placeholder="Ej. 25000""
+                            placeholder="Ej. 25000"
                         />
                     </div>
                     {error && (

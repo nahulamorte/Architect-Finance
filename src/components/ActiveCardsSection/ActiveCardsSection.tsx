@@ -1,22 +1,30 @@
 import './ActiveCardsSection.css'
 import Card from "../Card/Card.tsx";
 import ActionButton from "../ActionButton/ActionButton.tsx";
-import {Eye, EyeOff, CirclePause, CirclePlay, SlidersHorizontal, PencilLine } from 'lucide-react'
+import {Eye, EyeOff, CirclePause, CirclePlay, SlidersHorizontal, PencilLine} from 'lucide-react'
 import {useAuth} from "../../context/AuthContext.tsx";
 import {useBanking} from "../../context/BankingContext.tsx";
 import {useState} from "react";
+import PinModal from "../PinModal/PinModal.tsx";
+import LimitModal from "../LimitModal/LimitModal.tsx";
 
-export default function ActiveCardsSection(){
-    const { user } = useAuth();
-    const {bankCards, toggleFreezeCard} = useBanking();
 
-    const [selectedCardId, setSelectedCardId] = useState<string>(bankCards[0]?.id || '');
+interface ActiveCardsSectionProps {
+    selectedCardId: string;
+    onSelectCard: (cardId: string) => void;
+}
+
+export default function ActiveCardsSection({ selectedCardId, onSelectCard }: ActiveCardsSectionProps) {
+    const {user} = useAuth();
+    const {bankCards, toggleFreezeCard, updateCardPin, updateCardLimit} = useBanking();
+    const [isPinModalOpen, setIsPinModalOpen] = useState<boolean>(false);
+    const [isLimitModalOpen, setIsLimitModalOpen] = useState<boolean>(false);
     const [showDetails, setShowDetails] = useState<boolean>(false);
 
     const selectedCard = bankCards.find((c) => c.id === selectedCardId);
     const activeCount = bankCards.filter((c) => !c.isFrozen).length;
 
-    return(
+    return (
         <section className="active-cards-section">
             <div className="active-cards-header">
                 <h2>Tarjetas activas</h2>
@@ -40,7 +48,7 @@ export default function ActiveCardsSection(){
                             cardType={cx.cardType}
                             isSelected={isCurrentSelected}
                             onClick={() => {
-                                setSelectedCardId(cx.id);
+                                onSelectCard(cx.id);
                                 setShowDetails(false);
                             }}
                         />
@@ -60,10 +68,29 @@ export default function ActiveCardsSection(){
                     layout={"column"}
                     onClick={() => toggleFreezeCard(selectedCardId)}
                 />
-                <ActionButton icon={PencilLine} label={'Configurar PIN'} layout={"column"} />
-                <ActionButton icon={SlidersHorizontal} label={'Limites de Compra'} layout={"column"} />
+                <ActionButton
+                    icon={PencilLine}
+                    label={'Configurar PIN'}
+                    layout={"column"}
+                    onClick={() => setIsPinModalOpen(true)}
+                />
+                <ActionButton
+                    icon={SlidersHorizontal}
+                    label={'Limites de Compra'}
+                    layout={"column"}
+                    onClick={() => setIsLimitModalOpen(true)}
+                />
             </div>
-
+            <PinModal
+                isOpen={isPinModalOpen}
+                onClose={() => setIsPinModalOpen(false)}
+                onSavePin={(newPin) => updateCardPin(selectedCardId, newPin)}
+            />
+            <LimitModal
+                isOpen={isLimitModalOpen}
+                onClose={() => setIsLimitModalOpen(false)}
+                onSaveLimit={(newLimit) => updateCardLimit(selectedCardId, newLimit)}
+            />
         </section>
     );
 }
